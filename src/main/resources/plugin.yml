@@ -1,0 +1,48 @@
+name: ServerInfo
+version: 1.0.1
+main: com.minecraftwork.serverinfo.ServerInfoPlugin
+api-version: '1.20'
+description: 服务器状态与硬件信息查询插件 (/server)
+author: MinecraftWork
+website: https://papermc.io
+folia-supported: false
+
+commands:
+  server:
+    description: 查看服务器状态、TPS、内存与硬件信息
+    usage: /server help
+    aliases: [serverinfo, sinfo, sinf]
+    permission: serverinfo.use
+    permission-message: §c你没有权限使用该指令。
+  servergui:
+    description: 打开服务器状态的箱子菜单
+    usage: /servergui [分类]
+    aliases: [sgui, servermenu, smenu, serverpanel]
+    permission: serverinfo.gui
+    permission-message: §c你没有权限使用该指令。
+
+permissions:
+  serverinfo.*:
+    description: ServerInfo 全部权限
+    default: op
+    children:
+      serverinfo.use: true
+      serverinfo.gui: true
+      serverinfo.hardware: true
+      serverinfo.playerip: true
+      serverinfo.reload: true
+  serverinfo.use:
+    description: 查看基础服务器状态 (status/tps/worlds/players/plugins/uptime/info)
+    default: true
+  serverinfo.gui:
+    description: 使用 /servergui 打开箱子菜单
+    default: true
+  serverinfo.hardware:
+    description: 查看硬件信息、CPU、物理内存、磁盘与 JVM 详情 (含菜单内对应页面)
+    default: op
+  serverinfo.playerip:
+    description: 在玩家列表与菜单中查看玩家 IP (需同时开启配置项)
+    default: op
+  serverinfo.reload:
+    description: 重载插件配置
+    default: op

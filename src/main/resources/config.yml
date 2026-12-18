@@ -1,0 +1,85 @@
+# ============================================================
+#  ServerInfo - /server 服务器状态与硬件信息
+#  修改后可用 /server reload 立即生效 (无需重启服务器)
+# ============================================================
+
+# ---------- 语言 ----------
+# zh_cn      = 只显示中文
+# en_us      = 只显示英文(缺翻译自动回退中文)
+# bilingual  = 同时显示,格式 "English / 中文"
+# 玩家可以用 /server lang <zh|en|both> 单独切换,选择存在 player-lang.yml。
+language:
+  default: bilingual
+
+settings:
+  # CPU 负载采样间隔 (单位: tick, 20 tick = 1 秒)
+  # 采样在异步线程进行,不会影响服务器主线程
+  cpu-sample-interval-ticks: 40
+
+  # 进度条宽度 (字符数)
+  bar-width: 10
+
+  # 是否使用 Unicode 方块字符绘制进度条
+  # true  -> [████░░░░░░]
+  # false -> [####------]
+  unicode-bar: true
+
+  # 是否在 /server players 中显示玩家 IP
+  # 出于隐私考虑默认关闭;开启后仍需权限 serverinfo.playerip
+  show-player-ip: false
+
+  # 时间显示格式 (Java DateTimeFormatter 语法)
+  date-format: "yyyy-MM-dd HH:mm:ss"
+
+  # 显示时间所使用的时区,例如 Asia/Shanghai、UTC、GMT+8
+  time-zone: "Asia/Shanghai"
+
+  # 需要显示的磁盘;留空 [] 表示自动列出所有磁盘分区
+  # 示例: disk-roots: ["C:\\", "D:\\"]
+  disk-roots: []
+
+# ============================================================
+#  箱子菜单 (/servergui)
+# ============================================================
+gui:
+  # 总开关;关闭后 /servergui 与 /server gui 都不可用 (聊天栏指令不受影响)
+  enabled: true
+
+  # 点击按钮时是否播放音效
+  play-sounds: true
+
+  # 边框与空位填充物品 (填写 Bukkit Material 名称)
+  border: BLACK_STAINED_GLASS_PANE
+  filler: GRAY_STAINED_GLASS_PANE
+
+  # 各菜单标题;& 颜色代码与 &#RRGGBB 均可用
+  titles:
+    main: "&8服务器面板"
+    overview: "&8服务器总览"
+    tps: "&8TPS 与负载"
+    memory: "&8内存与 JVM"
+    hardware: "&8硬件与系统"
+    worlds: "&8世界列表"
+    players: "&8在线玩家"
+    plugins: "&8插件列表"
+    uptime: "&8运行时间"
+    info: "&8服务端信息"
+
+messages:
+  # 每个板块的标题与结尾
+  header: "&8&m------------&r &b{title} &8&m------------"
+  footer: "&8&m----------------------------------------"
+
+  # 普通行的格式,{key} 为名称,{value} 为数值
+  line-format: "&7{key} &8» &f{value}"
+
+  # 指令前缀
+  prefix: "&8[&bServerInfo&8] &r"
+
+  no-permission: "&c你没有权限查看该信息。"
+  player-only: "&c该功能只能由玩家使用。"
+  gui-disabled: "&c箱子菜单已在配置中关闭。"
+  unknown-subcommand: "&c未知子指令 &f{input}&8,输入 &f/server help &8查看帮助。"
+  reloaded: "&a配置已重新加载。"
+  world-not-found: "&c找不到名为 &f{world} &c的世界。"
+  player-not-found: "&c找不到玩家 &f{player}&c。"

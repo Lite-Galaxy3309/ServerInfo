@@ -1,0 +1,35 @@
+﻿# ServerInfo 尚未翻译的文本(18 条;全部是控制台日志、javadoc 示例、语言输入别名,不需要翻)
+## FormatUtil.java  (1 条)
+  3天 4小时 12分 5秒
+
+## HardwareSampler.java  (2 条)
+  无法启动 CPU 采样任务: 
+  系统 0.0% / 进程 100.0%
+
+## Lang.java  (9 条)
+  读取内置 lang.yml 失败: 
+  语言词典已载入:en_us 
+   条,默认模式 
+  保存 player-lang.yml 失败: 
+  中文
+  简体
+  英文
+  双语
+  &6有 &f{} &6个待处理请求。
+
+## MenuListener.java  (1 条)
+  处理菜单点击时出错: 
+
+## MenuType.java  (1 条)
+  主菜单 → 分类 → 条目
+
+## ServerInfoPlugin.java  (2 条)
+  无法注册 /server 指令,插件将被禁用。
+   已启用,/server help 查看指令,/servergui 打开菜单。
+
+## ServerMenuHolder.java  (1 条)
+  这个箱子是本插件的菜单
+
+## ServerStats.java  (1 条)
+  13:30 夜晚
+
